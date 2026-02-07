@@ -295,14 +295,24 @@ require_once '../includes/header.php';
     }
 
     #captcha-status i {
-        color: #fff;
+        color: #000;
         font-size: 16px;
     }
 
     #captcha-status span {
-        color: #fff;
+        color: #000;
         font-size: 14px;
         font-weight: normal;
+    }
+
+    @media screen and (prefers-color-scheme: dark) {
+        #captcha-status i {
+            color: #fff;
+        }
+
+        #captcha-status span {
+            color: #fff;
+        }
     }
 
     #manual-captcha-container {
