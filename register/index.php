@@ -106,7 +106,7 @@ session_start();
                                 <input type="password" class="form-control rounded-0" id="cpasswrod"  name="cpassword" value="<?= (isset($_POST['cpassword']) ? $_POST['cpassword'] : "") ?>" required>
                             </div>
                             <div class="mb-3">
-                                <div class="g-recaptcha" data-sitekey="6LchFhYsAAAAAK9GfxkXYCDOJ5KQt2ulJy-VpSCM"></div>
+                                <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars(env_get('RECAPTCHA_SITE_KEY', ''), ENT_QUOTES) ?>"></div>
                             </div>
                             <?php if(isset($err_captcha)): ?>
                             <div class="alert alert-danger rounded-0 mb-3">

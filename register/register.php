@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         $err_captcha = "Kindly check reCaptcha Checkbox before submitting the form.";
     } else {
         // Validate Google reCaptcha
-        $secret = "6LchFhYsAAAAABzum3gWF2wjfTSjWcO7m5_kv2JG";
+        $secret = env_get('RECAPTCHA_SECRET', '');
         $status = "user";
         $credit = "0";
 
@@ -100,9 +100,13 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     return $randomString;
 }
 function telebot($message) {
-$token = "76944303:AAF3dNoD07QIcUqony9ti_CPz7i62w32qAE";
-$chatid = "-10023834691";
-$url = 'https://api.telegram.org/bot76944303:AAF3dNoD07QIcUqony9ti_CPz7i62w32qAE/sendMessage?chat_id=-10023834691&text='.urlencode($message)  ;
+$token = env_get('REGISTER_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN);
+$chatid = env_get('REGISTER_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID);
+if ($token === '' || $chatid === '') {
+    return false;
+}
+$context = null;
+$url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
 $result = file_get_contents($url, false, $context);
 if ($result === false) {
     /* Handle error */

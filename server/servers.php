@@ -1,5 +1,5 @@
 <?php
-require_once '/includes/konak.php';
+require_once __DIR__ . '/../includes/konak.php';
 session_start();
 $typeadmin = $_SESSION['admin_type'];
 if (!$typeadmin == "super") {

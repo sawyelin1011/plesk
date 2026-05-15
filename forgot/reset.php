@@ -1,6 +1,6 @@
 <?php
 
-include '/includes/konak.php';
+require_once __DIR__ . '/../includes/konak.php';
 $currentURL = "http://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
 
 date_default_timezone_set('asia/jakarta');

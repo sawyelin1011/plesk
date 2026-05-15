@@ -1,10 +1,7 @@
 <?php
-$db_host = 'localhost'; // Server Name
-$db_user = 'u676821063_new2'; // Username
-$db_pass = '!/F:6h[E9'; // Password
-$db_name = 'u676821063_new2'; // Database Name
+require_once __DIR__ . '/../config/config.php';
 
-$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+$conn = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 if (!$conn) {
 	die ('Failed to connect to MySQL: ' . mysqli_connect_error());	
 }

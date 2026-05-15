@@ -1,13 +1,10 @@
 <?php
-$host = "localhost";
-$username = "u676821063_new2"; // Replace with your MySQL username
-$password = "!/F:6h[E9"; // Replace with your MySQL password
-$database = "u676821063_new2";
+require_once __DIR__ . '/../config/config.php';
 
-// Attempt to establish a connection to the database
-$koneksi = new mysqli($host, $username, $password, $database);
+$koneksi = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
 
 if ($koneksi->connect_errno) {
-	die("gagalcok");
-} // this my specialy char gaga
+	http_response_code(500);
+	die('Database connection failed');
+}
 ?>

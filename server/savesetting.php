@@ -1,6 +1,6 @@
 <?php
 
-require_once '/includes/konak.php';
+require_once __DIR__ . '/../includes/konak.php';
 session_start();
 
 // sid: sid,
@@ -64,4 +64,3 @@ function antiInject($data)
   return $filter;
 
 }
-

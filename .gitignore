@@ -1,1 +1,6 @@
 phpmyadmin
+.env
+crypto/*.pem
+crypto/private*.pem
+apibridge/*.txt
+apibridge/*.log

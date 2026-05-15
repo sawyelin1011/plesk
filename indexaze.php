@@ -10,7 +10,7 @@ if (str_contains($currentURL, 'frp62')) {
 }
 
 
-include '/includes/konak.php';
+require_once __DIR__ . '/includes/konak.php';
 $now = date("Y-m-d ");
 
 $query = mysqli_query($koneksi, "SELECT * FROM data WHERE serviceid='4' AND status='done' AND tgl >= '$now' ");

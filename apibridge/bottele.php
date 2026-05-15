@@ -1,9 +1,9 @@
 <?php
 date_default_timezone_set('asia/jakarta');
-include '/includes/konak.php';
-define('BOT_TOKEN', 'bot17694430395:AAF3dNoD07QIcUqony9ti_CPz7i62w32qAE');
+require_once __DIR__ . '/../includes/konak.php';
+require_once __DIR__ . '/../config/config.php';
+define('BOT_TOKEN', env_get('APIBRIDGE_BOT_TOKEN', ''));
 define('API_URL', 'https://api.telegram.org/bot' . BOT_TOKEN . '/');
-require_once '../config/config.php';
 $content = file_get_contents("php://input");
 $update = json_decode($content, true);
 $chatID = $update["message"]["chat"]["id"];
@@ -940,7 +940,12 @@ function checkJSON($chatID, $update)
 function telebot($message)
 {
 
-    $url = 'https://api.telegram.org/bot17694430395:AAF3dNoD07QIcUqony9ti_CPz7i62w32qAE/sendMessage?chat_id=-11002383474691&text=' . urlencode($message);
+    $chatid = env_get('APIBRIDGE_BOTTELE_CHAT_ID', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+    if (BOT_TOKEN === '' || $chatid === '') {
+        return false;
+    }
+    $context = null;
+    $url = API_URL . 'sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
     $result = file_get_contents($url, false, $context);
     if ($result === false) {
         /* Handle error */

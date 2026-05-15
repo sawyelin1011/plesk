@@ -10,10 +10,6 @@ require("auth.php");
 
 error_reporting(E_ERROR | E_PARSE);
 $name = $_SESSION['name'];
-if ($name == "abang") {
-    header("Location: https://vegito-auth.com/GB/adm");
-    exit;
-}
 
 if ($_SESSION['admin_type'] == 'admin') {
     include_once('includes/admin_header.php');

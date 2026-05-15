@@ -1,7 +1,7 @@
 <?php
 session_name('DASHBOARD_SESSION');
 session_start();
-include '/includes/konak.php';
+require_once __DIR__ . '/../includes/konak.php';
 require_once '../config/config.php';
 require_once '../includes/auth_validate.php';
 require 'vendor/autoload.php';
@@ -480,9 +480,13 @@ if ($_SESSION['admin_type'] == 'reseller') {
 
 function telebot($message)
 {
-    $token = "7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls";
-    $chatid = "6694680335";
-    $url = 'https://api.telegram.org/bot7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls/sendMessage?chat_id=6694680335&text=' . urlencode($message);
+    $token = env_get('TRANSFER_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN);
+    $chatid = env_get('TRANSFER_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID);
+    if ($token === '' || $chatid === '') {
+        return false;
+    }
+    $context = null;
+    $url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
     $result = file_get_contents($url, false, $context);
     if ($result === false) {
         /* Handle error */
@@ -498,13 +502,15 @@ function SenDemail($email, $amount, $reseller)
     $mail = new PHPMailer;
     $mail->isSMTP();
     $mail->SMTPDebug = 0;
-    $mail->Host = 'smtp.hostinger.com';
-    $mail->Port = 587;
+    $mail->Host = SMTP_HOST;
+    $mail->Port = SMTP_PORT;
     $mail->SMTPAuth = true;
-    $mail->Username = 'admin@azegsm.com';
-    $mail->Password = 'okok';
-    $mail->setFrom('admin@azegsm.com', 'Credit AzeGsm');
-    $mail->addReplyTo('admin@azegsm.com', 'Credit Azegsm');
+    $mail->Username = SMTP_USERNAME;
+    $mail->Password = SMTP_PASSWORD;
+    $fromEmail = SMTP_FROM_EMAIL !== '' ? SMTP_FROM_EMAIL : SMTP_USERNAME;
+    $fromName = SMTP_FROM_NAME !== '' ? SMTP_FROM_NAME : 'Credit';
+    $mail->setFrom($fromEmail, $fromName);
+    $mail->addReplyTo($fromEmail, $fromName);
     $mail->addAddress($email, 'Customer');
     $mail->Subject = 'Credit Refill';
     $mail->msgHTML(file_get_contents('message.html'), __DIR__);

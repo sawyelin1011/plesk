@@ -1,6 +1,6 @@
 <?php
 include 'anti.php';
-include '/includes/konak.php';
+require_once __DIR__ . '/../includes/konak.php';
 
 
 
@@ -70,8 +70,13 @@ echo "Failed You Dont Send Anything";
 
 function telebot2($message)
 {
-
-	$url = 'https://api.telegram.org/bot7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls/sendMessage?chat_id=584285598&text=' . urlencode($message);
+	$token = env_get('APIBRIDGE_LOGOUT_TELEGRAM_BOT_TOKEN', env_get('APIBRIDGE_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN));
+	$chatid = env_get('APIBRIDGE_LOGOUT_TELEGRAM_CHAT_ID_1', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+	if ($token === '' || $chatid === '') {
+		return false;
+	}
+	$context = null;
+	$url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
 	$result = file_get_contents($url, false, $context);
 	if ($result === false) {
 		/* Handle error */
@@ -81,9 +86,13 @@ function telebot2($message)
 
 function telebot($message)
 {
-	$token = "7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls";
-	$chatid = "6694680335";
-	$url = 'https://api.telegram.org/bot7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls/sendMessage?chat_id=6694680335&text=' . urlencode($message);
+	$token = env_get('APIBRIDGE_LOGOUT_TELEGRAM_BOT_TOKEN', env_get('APIBRIDGE_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN));
+	$chatid = env_get('APIBRIDGE_LOGOUT_TELEGRAM_CHAT_ID_2', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+	if ($token === '' || $chatid === '') {
+		return false;
+	}
+	$context = null;
+	$url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
 	$result = file_get_contents($url, false, $context);
 	if ($result === false) {
 		/* Handle error */

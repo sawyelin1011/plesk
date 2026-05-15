@@ -1,55 +1,43 @@
 <?php
 
-//Note: This file should be included first in every php page.
 error_reporting(E_ALL);
-ini_set('display_errors', 'On');
-define('BASE_PATH', dirname(dirname(__FILE__)));
+define('BASE_PATH', dirname(__DIR__));
 define('APP_FOLDER', 'simpleadmin');
 define('CURRENT_PAGE', basename($_SERVER['REQUEST_URI']));
+
+require_once __DIR__ . '/env.php';
+load_dotenv(BASE_PATH . '/.env');
+
+define('DEV_MODE', env_bool('DEV_MODE', env_get('APP_ENV', 'production') !== 'production'));
+
+ini_set('display_errors', DEV_MODE ? 'On' : 'Off');
+ini_set('log_errors', 'On');
+ini_set('error_log', env_get('PHP_ERROR_LOG', 'php://stderr'));
 
 require_once BASE_PATH . '/lib/MysqliDb/MysqliDb.php';
 require_once BASE_PATH . '/helpers/helpers.php';
 
-/*
-|--------------------------------------------------------------------------
-| DEVELOPMENT MODE CONFIGURATION
-|--------------------------------------------------------------------------
-| Set to TRUE for local development (OTP will be displayed on screen)
-| Set to FALSE for production (OTP will be sent via email/Telegram)
- */
-define('DEV_MODE', value: true); // Change to false in production
+define('TELEGRAM_BOT_TOKEN', env_get('TELEGRAM_BOT_TOKEN', ''));
+define('TELEGRAM_BOT_ENABLED', env_bool('TELEGRAM_BOT_ENABLED', false));
+define('TELEGRAM_CHAT_ID', env_get('TELEGRAM_CHAT_ID', ''));
 
-/*
-|--------------------------------------------------------------------------
-| TELEGRAM BOT CONFIGURATION
-|--------------------------------------------------------------------------
-| Configure your Telegram Bot for OTP delivery
-| Get your bot token from @BotFather on Telegram
- */
-define('TELEGRAM_BOT_TOKEN', '8344834179:AAHraP-5KTdYMXmAOak6KnBAw0zl6Um4Shc'); // Get from @BotFather
-// define('TELEGRAM_BOT_TOKEN', '7195967730:AAG8Q8FQkPdaHWGblLDDkZMKT4MkX3wp1c4'); // Get from @BotFather
-define('TELEGRAM_BOT_ENABLED', true); // Set to true to enable Telegram OTP
+define('TWOCAPTCHA_API_KEY', env_get('TWOCAPTCHA_API_KEY', ''));
 
-
-// 2captcha API Configuration
-define('TWOCAPTCHA_API_KEY', '7ffb03579cea7566b484f2b342a6ab3a'); // 2captcha.com'dan alacağınız API key'i buraya yazın
-
-// 2captcha API endpoints
-define('TWOCAPTCHA_API_URL', 'https://api.2captcha.com');
+define('TWOCAPTCHA_API_URL', env_get('TWOCAPTCHA_API_URL', 'https://api.2captcha.com'));
 define('TWOCAPTCHA_CREATE_TASK_URL', TWOCAPTCHA_API_URL . '/createTask');
 define('TWOCAPTCHA_GET_RESULT_URL', TWOCAPTCHA_API_URL . '/getTaskResult');
 
+define('DB_HOST', env_get('DB_HOST', 'localhost'));
+define('DB_USER', env_get('DB_USER', ''));
+define('DB_PASSWORD', env_get('DB_PASSWORD', ''));
+define('DB_NAME', env_get('DB_NAME', ''));
 
-/*
-|--------------------------------------------------------------------------
-| DATABASE CONFIGURATION
-|--------------------------------------------------------------------------
- */
-
-define('DB_HOST', "localhost");
-define('DB_USER', "u676821063_new2");
-define('DB_PASSWORD', "!/F:6h[E9");
-define('DB_NAME', "u676821063_new2");
+define('SMTP_HOST', env_get('SMTP_HOST', ''));
+define('SMTP_PORT', env_int('SMTP_PORT', 587));
+define('SMTP_USERNAME', env_get('SMTP_USERNAME', ''));
+define('SMTP_PASSWORD', env_get('SMTP_PASSWORD', ''));
+define('SMTP_FROM_EMAIL', env_get('SMTP_FROM_EMAIL', ''));
+define('SMTP_FROM_NAME', env_get('SMTP_FROM_NAME', ''));
 
 /**
  * Get instance of DB object

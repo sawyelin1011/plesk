@@ -12,7 +12,7 @@ if (!isset($_GET['serviceId'])) {
 
 ?>
 <?php
-include '/includes/konak.php';
+require_once __DIR__ . '/includes/konak.php';
 include 'anti.php';
 
 date_default_timezone_set('asia/jakarta');

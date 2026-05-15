@@ -1,5 +1,5 @@
 <?php
-include('/includes/konak.php');
+require_once dirname(__DIR__, 2) . '/includes/konak.php';
 date_default_timezone_set('asia/jakarta');
 $now = date("Y-m-d ");
 $db = getDbInstance();

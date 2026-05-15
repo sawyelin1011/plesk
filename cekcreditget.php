@@ -26,13 +26,12 @@ if (empty($usernameOrEmail) || empty($password)) {
 
 // Koneksi ke database
 
-$host = "localhost";
+require_once __DIR__ . '/config/config.php';
 
-$dbname = "u676821063_new2";
-
-$user = "u676821063_new2";
-
-$pass = "!/F:6h[E9";
+$host = DB_HOST;
+$dbname = DB_NAME;
+$user = DB_USER;
+$pass = DB_PASSWORD;
 
 
 
@@ -90,4 +89,3 @@ try {
 }
 
 ?>
-

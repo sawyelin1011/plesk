@@ -1,5 +1,5 @@
 <?php
-include "/includes/konak.php";
+require_once __DIR__ . "/../includes/konak.php";
 include "anti.php";
 $username = anti_injection($_POST['username']);
 $password = anti_injection($_POST['password']);

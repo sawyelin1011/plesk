@@ -1,7 +1,7 @@
 <?php
-define('BOT_TOKEN', 'bot18152473637:AAFhS9QAbvcYgHBpfZrFeh4YxumNx1Vl4kQ');
+require_once __DIR__ . '/../config/config.php';
+define('BOT_TOKEN', env_get('APIBRIDGE_BOTUSER_BOT_TOKEN', ''));
 define('API_URL', 'https://api.telegram.org/bot' . BOT_TOKEN . '/');
-require_once '../config/config.php';
 $content = file_get_contents("php://input");
 $update = json_decode($content, true);
 $chatID = $update["message"]["chat"]["id"];
@@ -141,7 +141,12 @@ function checkJSON($chatID, $update)
 function telebot($message)
 {
 
-    $url = 'https://api.telegram.org/bot18152473637:AAFhS9QAbvcYgHBpfZrFeh4YxumNx1Vl4kQ/sendMessage?chat_id=-11002474821511&text=' . urlencode($message);
+    $chatid = env_get('APIBRIDGE_BOTUSER_CHAT_ID', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+    if (BOT_TOKEN === '' || $chatid === '') {
+        return false;
+    }
+    $context = null;
+    $url = API_URL . 'sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
     $result = file_get_contents($url, false, $context);
     if ($result === false) {
         /* Handle error */

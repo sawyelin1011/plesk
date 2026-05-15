@@ -1,13 +1,10 @@
-<?
-//$url = 'https://api.telegram.org/bot17694430395:AAF3dNoD07QIcUqony9ti_CPz7i62w32qAE/sendMessage?chat_id=-11002383474691&text='.urlencode($message)  ;
+<?php
+
+require_once __DIR__ . '/../config/config.php';
+
+$trusted = array_filter(array_map('trim', explode(',', env_get('APIBRIDGE_TRUSTED_IDS', ''))));
 $conf = [
-
-	'bot_token' => '17694430395:AAF3dNoD07QIcUqony9ti_CPz7i62w32qAE',
-
-	'only_trusted' => TRUE,
-
-	'trusted' => [ 
-		'1002383474691' 
-		],
-	];
-
+	'bot_token' => env_get('APIBRIDGE_BOT_TOKEN', ''),
+	'only_trusted' => env_bool('APIBRIDGE_ONLY_TRUSTED', true),
+	'trusted' => $trusted,
+];

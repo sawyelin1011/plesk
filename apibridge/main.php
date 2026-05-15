@@ -1,6 +1,6 @@
 <?php
 
-include '/includes/konak.php';
+require_once __DIR__ . '/../includes/konak.php';
 include 'anti.php';
 $failed = 'failed';
 date_default_timezone_set('asia/jakarta');
@@ -1713,19 +1713,34 @@ function send_telegram($url)
 }
 function telebot3($message)
 {
-	$url = 'https://api.telegram.org/bot79832:AAEHkVlUNnW-OCUd6S-uZ1IGnjz79nls/sendMessage?chat_id=5501054&text=' . urlencode($message);
+	$token = env_get('APIBRIDGE_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN);
+	$chatid = env_get('APIBRIDGE_TELEGRAM_CHAT_ID_3', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+	if ($token === '' || $chatid === '') {
+		return false;
+	}
+	$url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
 	send_telegram($url);
 }
 
 function telebot2($message)
 {
-	$url = 'https://api.telegram.org/bot7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls/sendMessage?chat_id=584285598&text=' . urlencode($message);
+	$token = env_get('APIBRIDGE_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN);
+	$chatid = env_get('APIBRIDGE_TELEGRAM_CHAT_ID_2', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+	if ($token === '' || $chatid === '') {
+		return false;
+	}
+	$url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
 	send_telegram($url);
 }
 
 function telebot($message)
 {
-	$url = 'https://api.telegram.org/bot7983294324:AAEHkVlUNGdOnW-OCUd6S-uZ1IGnjz79nls/sendMessage?chat_id=6694680335&text=' . urlencode($message);
+	$token = env_get('APIBRIDGE_TELEGRAM_BOT_TOKEN', TELEGRAM_BOT_TOKEN);
+	$chatid = env_get('APIBRIDGE_TELEGRAM_CHAT_ID_1', env_get('APIBRIDGE_TELEGRAM_CHAT_ID', TELEGRAM_CHAT_ID));
+	if ($token === '' || $chatid === '') {
+		return false;
+	}
+	$url = 'https://api.telegram.org/bot' . $token . '/sendMessage?chat_id=' . urlencode($chatid) . '&text=' . urlencode($message);
 	send_telegram($url);
 }
 

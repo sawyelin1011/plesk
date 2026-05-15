@@ -1,12 +1,9 @@
 <?php
-$host = "localhost";
-$username = "u676821063_new2";
-$pw = "!/F:6h[E9";
-$db_name = "u676821063_new2";
+require_once __DIR__ . '/../config/config.php';
 
-$conn = new mysqli($host, $username, $pw, $db_name);
-
-if(!$conn){
-    die("Database Connection Failed");
+$conn = new mysqli(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME);
+if ($conn->connect_errno) {
+    http_response_code(500);
+    die('Database Connection Failed');
 }
 

@@ -1,6 +1,6 @@
 <?php
 include 'anti.php';
-include '/includes/konak.php';
+require_once __DIR__ . '/includes/konak.php';
 
 
 

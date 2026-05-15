@@ -1,5 +1,5 @@
 <?php
-require_once '/includes/konak.php';
+require_once dirname(__DIR__, 2) . '/includes/konak.php';
 session_name('DASHBOARD_SESSION');
 session_start();
 $typeadmin = $_SESSION['admin_type'];

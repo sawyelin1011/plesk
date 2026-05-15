@@ -1,5 +1,5 @@
 <?php
-include "/includes/konak.php";
+require_once __DIR__ . "/../includes/konak.php";
 session_start();
 $login = "";
 if ($_SESSION['status'] == "login") {

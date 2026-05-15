@@ -1,6 +1,6 @@
 <?php
 
-include "/includes/konak.php";
+require_once __DIR__ . "/../includes/konak.php";
 $sekarang = date('Y-m-d H:i:s');
 date_default_timezone_set('asia/jakarta');
 
@@ -43,7 +43,6 @@ if ($jumlah > 0) {
     echo 0;
 
 }
-
 
 
 
